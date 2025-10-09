@@ -5,9 +5,8 @@ import { ThemeProvider, createTheme, CssBaseline } from "@mui/material";
 
 const theme = createTheme({
   palette: {
-    // тёплый акцент, похожий на стиль SR/Botpress демо
-    primary: { main: "#E9A48A" }, // кнопки/акценты чата
-    secondary: { main: "#0EA5E9" }, // если понадобится
+    primary: { main: "#E9A48A" },
+    secondary: { main: "#0EA5E9" },
   },
   shape: { borderRadius: 12 },
   typography: {

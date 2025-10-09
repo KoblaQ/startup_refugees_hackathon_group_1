@@ -47,8 +47,8 @@ export default function ChatWidget() {
             flexDirection: "column",
             borderRadius: 3,
             overflow: "hidden",
-            border: "1px solid rgba(233,164,138,.45)", // теплая рамка
-            boxShadow: "0 20px 50px rgba(0,0,0,.20)", // мягкая тень
+            border: "1px solid rgba(233,164,138,.45)",
+            boxShadow: "0 20px 50px rgba(0,0,0,.20)",
             backdropFilter: "saturate(120%) blur(4px)",
             backgroundColor: "#fff",
             zIndex: 1299,
@@ -149,7 +149,7 @@ export default function ChatWidget() {
                   variant="outlined"
                   sx={{
                     p: 1.25,
-                    bgcolor: "#FFF7F3", // очень светлый персиковый
+                    bgcolor: "#FFF7F3",
                     borderColor: "rgba(233,164,138,.6)",
                   }}
                 >
