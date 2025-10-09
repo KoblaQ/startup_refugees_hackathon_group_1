@@ -22,7 +22,13 @@ export default function ChatWidget() {
       <Fab
         color="primary"
         onClick={() => setOpen((v) => !v)}
-        sx={{ position: "fixed", right: 20, bottom: 20, zIndex: 1300 }}
+        sx={{
+          position: "fixed",
+          right: 20,
+          bottom: 20,
+          zIndex: 1300,
+          boxShadow: "0 12px 30px rgba(0,0,0,.18)",
+        }}
         aria-label={open ? "Close chat" : "Open chat"}
       >
         {open ? <CloseIcon /> : <ChatBubbleOutlineIcon />}
@@ -30,34 +36,37 @@ export default function ChatWidget() {
 
       {open && (
         <Paper
-          elevation={12}
+          elevation={0}
           sx={{
             position: "fixed",
             right: 20,
             bottom: 88,
-            width: { xs: "92vw", sm: 380 },
-            maxHeight: "80vh",
+            width: { xs: "92vw", sm: 420 },
+            maxHeight: "78vh",
             display: "flex",
             flexDirection: "column",
-            borderRadius: 2,
+            borderRadius: 3,
             overflow: "hidden",
+            border: "1px solid rgba(233,164,138,.45)", // теплая рамка
+            boxShadow: "0 20px 50px rgba(0,0,0,.20)", // мягкая тень
+            backdropFilter: "saturate(120%) blur(4px)",
+            backgroundColor: "#fff",
             zIndex: 1299,
           }}
         >
           <Box
             sx={{
               px: 2,
-              py: 1.25,
-              bgcolor: "grey.100",
+              py: 1.75,
+              bgcolor: "#fff",
+              borderBottom: "1px solid rgba(233,164,138,.35)",
               display: "flex",
               alignItems: "center",
               justifyContent: "space-between",
-              borderBottom: "1px solid",
-              borderColor: "divider",
             }}
           >
-            <Typography variant="subtitle1" fontWeight={700}>
-              Startup Refugees — Assistant (Prototype)
+            <Typography variant="subtitle1" fontWeight={800}>
+              Startup Refugees — Assistant
             </Typography>
             <IconButton size="small" onClick={() => setOpen(false)}>
               <CloseIcon fontSize="small" />
@@ -76,6 +85,17 @@ export default function ChatWidget() {
                 <Button
                   fullWidth
                   variant="outlined"
+                  color="primary"
+                  sx={{
+                    py: 1.2,
+                    textTransform: "uppercase",
+                    borderWidth: 2,
+                    borderColor: "rgba(233,164,138,.8)",
+                    "&:hover": {
+                      backgroundColor: "rgba(233,164,138,.10)",
+                      borderColor: "rgba(233,164,138,1)",
+                    },
+                  }}
                   onClick={() => setStep("career")}
                 >
                   1) Career Support
@@ -83,6 +103,17 @@ export default function ChatWidget() {
                 <Button
                   fullWidth
                   variant="outlined"
+                  color="primary"
+                  sx={{
+                    py: 1.2,
+                    textTransform: "uppercase",
+                    borderWidth: 2,
+                    borderColor: "rgba(233,164,138,.8)",
+                    "&:hover": {
+                      backgroundColor: "rgba(233,164,138,.10)",
+                      borderColor: "rgba(233,164,138,1)",
+                    },
+                  }}
                   onClick={() => setStep("business")}
                 >
                   2) Business Support
@@ -90,6 +121,17 @@ export default function ChatWidget() {
                 <Button
                   fullWidth
                   variant="outlined"
+                  color="primary"
+                  sx={{
+                    py: 1.2,
+                    textTransform: "uppercase",
+                    borderWidth: 2,
+                    borderColor: "rgba(233,164,138,.8)",
+                    "&:hover": {
+                      backgroundColor: "rgba(233,164,138,.10)",
+                      borderColor: "rgba(233,164,138,1)",
+                    },
+                  }}
                   onClick={() => setStep("skills")}
                 >
                   3) Skills Development
@@ -103,13 +145,25 @@ export default function ChatWidget() {
 
             {step === "career" && (
               <Stack spacing={1.25}>
-                <Paper variant="outlined" sx={{ p: 1.25, bgcolor: "grey.50" }}>
+                <Paper
+                  variant="outlined"
+                  sx={{
+                    p: 1.25,
+                    bgcolor: "#FFF7F3", // очень светлый персиковый
+                    borderColor: "rgba(233,164,138,.6)",
+                  }}
+                >
                   <Typography variant="body2">
-                    Great — let’s start with Career Support. Quick actions:
+                    Welcome! How can we help you today? Choose one:
                   </Typography>
                 </Paper>
 
-                <Button fullWidth variant="contained" color="primary">
+                <Button
+                  fullWidth
+                  variant="contained"
+                  color="primary"
+                  sx={{ py: 1.1, fontWeight: 800 }}
+                >
                   • Do I have right to work in Finland?
                 </Button>
 

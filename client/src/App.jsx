@@ -29,7 +29,11 @@ export default function App() {
         }}
       />
 
-      <AppBar position="fixed" sx={{ bgcolor: "#000" }} elevation={0}>
+      <AppBar
+        position="fixed"
+        sx={{ bgcolor: "#000", color: "#fff" }}
+        elevation={0}
+      >
         <Container
           maxWidth="md"
           sx={{
