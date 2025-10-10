@@ -26,6 +26,61 @@ try {
   console.warn('Could not load instructions.md:', e?.message || e)
 }
 
+// Load additional flow config to surface coach directory to the model
+const FLOW_PATH = path.join(__dirname, 'startup_refugees_minimal_flow.json')
+let COACHES_CONTEXT = ''
+try {
+  if (fs.existsSync(FLOW_PATH)) {
+    const raw = fs.readFileSync(FLOW_PATH, 'utf8')
+    const flow = JSON.parse(raw)
+    const coachTopic = Array.isArray(flow?.topics)
+      ? flow.topics.find((t) => t && t.id === 'coach')
+      : null
+    const listStep = Array.isArray(coachTopic?.steps)
+      ? coachTopic.steps.find((s) => Array.isArray(s?.list) && s.list.length)
+      : null
+    const items = Array.isArray(listStep?.list) ? listStep.list : []
+
+    // Parse entries like: "Name — email — Language1, Language2"
+    const coaches = items
+      .map((line) =>
+        String(line)
+          .split('—')
+          .map((x) => x.trim())
+      )
+      .filter((parts) => parts.length >= 2)
+      .map((parts) => ({
+        name: parts[0],
+        email: parts[1],
+        languages: (parts[2] || '')
+          .split(',')
+          .map((l) => l.trim())
+          .filter(Boolean),
+      }))
+      .filter((c) => c.name && c.email)
+
+    if (coaches.length) {
+      const lines = coaches.map(
+        (c) =>
+          `• ${c.name} <${c.email}> — Languages: ${
+            c.languages.join(', ') || 'English'
+          }`
+      )
+      COACHES_CONTEXT = [
+        'Coach directory:',
+        ...lines,
+        '',
+        'When the user asks for personalized help or a coach, recommend the best coach:',
+        "- Prefer a coach who speaks the user's preferred language (if provided in system messages).",
+        '- If multiple coaches match, pick one and mention the alternatives briefly.',
+        '- Provide a short, friendly suggestion and include a mailto: link for the recommended coach.',
+      ].join('\n')
+    }
+  }
+} catch (e) {
+  console.warn('Could not load minimal flow:', e?.message || e)
+}
+
 app.post('/chat', async (req, res) => {
   const { prompt, history, context } = req.body
   if (!prompt) {
@@ -42,6 +97,10 @@ app.post('/chat', async (req, res) => {
         role: 'system',
         content: `Additional context:\n${String(context)}`,
       })
+    }
+
+    if (COACHES_CONTEXT) {
+      base.push({ role: 'system', content: COACHES_CONTEXT })
     }
 
     const prior = Array.isArray(history)
