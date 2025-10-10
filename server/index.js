@@ -9,9 +9,7 @@ const app = express()
 app.use(cors())
 app.use(bodyParser.json())
 
-const openai = new OpenAI({
-  apiKey: process.env.OPENAI_API_KEY,
-})
+const client = new OpenAI({ apiKey: process.env.OPENAI_API_KEY })
 
 app.post('/chat', async (req, res) => {
   const { prompt, history } = req.body
@@ -19,20 +17,37 @@ app.post('/chat', async (req, res) => {
     return res.status(400).json({ error: 'Prompt is required.' })
   }
   try {
-    // Build messages array for chat history
-    const messages = (history || []).concat({ role: 'user', content: prompt })
-    const response = await openai.chat.completions.create({
-      model: 'gpt-3.5-turbo',
-      messages: messages.map((msg, i) => ({
-        role: msg.role || (i % 2 === 0 ? 'user' : 'assistant'),
-        content: msg.content,
+    // Normalize chat history and build messages
+    const normalized = Array.isArray(history)
+      ? history
+          .filter((m) => m && m.content)
+          .map((m) => ({ role: m.role || 'user', content: String(m.content) }))
+      : []
+
+    const messages = [...normalized, { role: 'user', content: String(prompt) }]
+
+    // Use the latest Responses API (recommended in OpenAI v4+)
+    const response = await client.responses.create({
+      model: 'gpt-4o-mini',
+      input: messages.map((m) => ({
+        role: m.role,
+        content: [{ type: 'input_text', text: m.content }],
       })),
-      max_tokens: 150,
+      max_output_tokens: 300,
     })
-    const answer = response.choices[0].message.content
+
+    // Prefer the convenience field when available
+    let answer =
+      response && response.output_text ? String(response.output_text) : ''
+    if (!answer) answer = 'Sorry, I could not generate a response.'
+
     res.json({ answer })
   } catch (error) {
-    res.status(500).json({ error: error.message })
+    console.error(
+      'OpenAI error:',
+      error?.response?.data || error?.message || error
+    )
+    res.status(500).json({ error: error?.message || 'OpenAI request failed' })
   }
 })
 
