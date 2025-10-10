@@ -14,7 +14,7 @@ const askPrompt = () => {
     }
     try {
       const res = await axios.post('http://localhost:3000/chat', { prompt })
-      console.log('AI:', res.data.answer)
+      console.log('StartUp Refugees Support:', res.data.answer)
     } catch (err) {
       console.error('Error:', err.response?.data?.error || err.message)
     }
