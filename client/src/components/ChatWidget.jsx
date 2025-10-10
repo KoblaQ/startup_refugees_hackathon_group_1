@@ -148,7 +148,9 @@ export default function ChatWidget() {
   const [prompt, setPrompt] = React.useState('')
   const [loading, setLoading] = React.useState(false)
   const [messages, setMessages] = React.useState([]) // { role: 'user'|'assistant', content }
-  const [lang, setLang] = React.useState(() => localStorage.getItem('chat_lang') || 'English')
+  const [lang, setLang] = React.useState(
+    () => localStorage.getItem('chat_lang') || 'English'
+  )
   const scrollRef = React.useRef(null)
 
   const t = translations[lang] ?? translations.English
@@ -174,17 +176,22 @@ export default function ChatWidget() {
     setPrompt('')
     setLoading(true)
 
-    // Language instruction: if "Auto" we send no instruction; otherwise prepend the selected language cue
-    const isAuto = lang === 'auto' || !translations[lang]
-    const languageInstruction = isAuto ? '' : `${t.languageInstruction}\n`
-
     try {
-      const res = await askAI(`${languageInstruction}${text}`, nextHistory)
-      setMessages(prev => [...prev, { role: 'assistant', content: res.answer }])
-    } catch (err) {
-      setMessages(prev => [
+      // Language context: if "Auto" we send no context; otherwise instruct the assistant to respond in the chosen language
+      const isAuto = lang === 'auto' || !translations[lang]
+      const languageContext = isAuto ? '' : t.languageInstruction
+      const res = await askAI(text, nextHistory, languageContext)
+      setMessages((prev) => [
         ...prev,
-        { role: 'assistant', content: `Error: ${err?.message || 'Request failed'}` },
+        { role: 'assistant', content: res.answer },
+      ])
+    } catch (err) {
+      setMessages((prev) => [
+        ...prev,
+        {
+          role: 'assistant',
+          content: `Error: ${err?.message || 'Request failed'}`,
+        },
       ])
     } finally {
       setLoading(false)
@@ -195,7 +202,7 @@ export default function ChatWidget() {
     <>
       <Fab
         color="primary"
-        onClick={() => setOpen(v => !v)}
+        onClick={() => setOpen((v) => !v)}
         sx={{
           position: 'fixed',
           right: 20,
@@ -348,13 +355,22 @@ export default function ChatWidget() {
                   <Typography variant="body2">{ui.welcome}</Typography>
                 </Paper>
 
-                <Button fullWidth variant="contained" color="primary" sx={{ py: 1.1, fontWeight: 800 }}>
+                <Button
+                  fullWidth
+                  variant="contained"
+                  color="primary"
+                  sx={{ py: 1.1, fontWeight: 800 }}
+                >
                   {ui.rightToWork}
                 </Button>
 
-                <Button fullWidth variant="outlined">{ui.bookCoaching}</Button>
+                <Button fullWidth variant="outlined">
+                  {ui.bookCoaching}
+                </Button>
 
-                <Button fullWidth variant="outlined">{ui.trainings}</Button>
+                <Button fullWidth variant="outlined">
+                  {ui.trainings}
+                </Button>
 
                 <Divider />
 
@@ -387,7 +403,8 @@ export default function ChatWidget() {
                     key={idx}
                     sx={{
                       display: 'flex',
-                      justifyContent: m.role === 'user' ? 'flex-end' : 'flex-start',
+                      justifyContent:
+                        m.role === 'user' ? 'flex-end' : 'flex-start',
                     }}
                   >
                     <Paper
@@ -411,7 +428,10 @@ export default function ChatWidget() {
                 ))}
                 {loading && (
                   <Box sx={{ display: 'flex', justifyContent: 'flex-start' }}>
-                    <Paper variant="outlined" sx={{ px: 1.25, py: 0.9, bgcolor: 'grey.50' }}>
+                    <Paper
+                      variant="outlined"
+                      sx={{ px: 1.25, py: 0.9, bgcolor: 'grey.50' }}
+                    >
                       <Stack direction="row" spacing={1} alignItems="center">
                         <CircularProgress size={14} thickness={6} />
                         <Typography variant="caption" color="text.secondary">
