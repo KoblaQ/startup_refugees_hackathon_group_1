@@ -38,3 +38,16 @@ window.askAI = async (prompt) => {
     throw err
   }
 }
+
+// Pass optional context too:
+//   await window.askAIWithContext("question", "FAQ: ...\nQ: ... A: ...")
+window.askAIWithContext = async (prompt, context) => {
+  try {
+    const res = await askAIRequest(prompt, [], context)
+    console.info('AI:', res.answer)
+    return res
+  } catch (err) {
+    console.error('askAIWithContext error:', err?.message || err)
+    throw err
+  }
+}
