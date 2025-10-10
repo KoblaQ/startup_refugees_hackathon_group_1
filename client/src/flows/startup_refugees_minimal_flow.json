@@ -1,0 +1,187 @@
+{
+  "bot_name": "Startup Refugees Helper",
+  "language_selection": {
+    "enabled": false,
+    "languages": [
+      "English"
+    ]
+  },
+  "topics": [
+    {
+      "id": "jobs",
+      "title": "Find a job",
+      "steps": [
+        {
+          "text": "Let’s find you open positions fast.",
+          "buttons": [
+            {
+              "label": "TE Services (official jobs)",
+              "url": "https://www.te-palvelut.fi/en"
+            },
+            {
+              "label": "Duunitori (English jobs)",
+              "url": "https://duunitori.fi/en"
+            },
+            {
+              "label": "Startup Refugees Jobs",
+              "url": "https://startuprefugees.com/jobs"
+            }
+          ]
+        },
+        {
+          "text": "Want quick help with applications?",
+          "buttons": [
+            {
+              "label": "Create/Update CV",
+              "goto": "cv"
+            },
+            {
+              "label": "Talk to a coach",
+              "goto": "coach"
+            },
+            {
+              "label": "Go back",
+              "goto": "home"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "right_to_work",
+      "title": "Right to work in Finland",
+      "steps": [
+        {
+          "text": "Check your right to work based on your permit.",
+          "buttons": [
+            {
+              "label": "Migri: Work & permits",
+              "url": "https://migri.fi/en/working-in-finland"
+            },
+            {
+              "label": "InfoFinland: Work permits",
+              "url": "https://www.infofinland.fi/en/life-in-finland/work-and-enterprise/work-in-finland"
+            }
+          ]
+        },
+        {
+          "text": "Still unsure? We can help you review your case.",
+          "buttons": [
+            {
+              "label": "Ask a career coach",
+              "goto": "coach"
+            },
+            {
+              "label": "Back to menu",
+              "goto": "home"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cv",
+      "title": "CV & applications",
+      "steps": [
+        {
+          "text": "Make a Finnish-style CV (1 page is often enough).",
+          "buttons": [
+            {
+              "label": "InfoFinland: Job seeking tips",
+              "url": "https://www.infofinland.fi/en/life-in-finland/work-and-enterprise/how-to-find-work"
+            },
+            {
+              "label": "Canva: CV templates",
+              "url": "https://www.canva.com/resumes/templates/"
+            }
+          ]
+        },
+        {
+          "text": "Want feedback or a quick review?",
+          "buttons": [
+            {
+              "label": "Email a coach to review",
+              "goto": "coach"
+            },
+            {
+              "label": "Go back",
+              "goto": "home"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "coach",
+      "title": "Talk to a career coach",
+      "steps": [
+        {
+          "text": "Contact a Startup Refugees career coach:",
+          "list": [
+            "Fatima Hassan — fatima@startuprefugees.com — English, Arabic, Finnish",
+            "Sami Lehto — sami@startuprefugees.com — English, Finnish",
+            "Maryam Alavi — maryam@startuprefugees.com — English, Farsi"
+          ],
+          "buttons": [
+            {
+              "label": "Email Fatima",
+              "url": "mailto:fatima@startuprefugees.com"
+            },
+            {
+              "label": "Email Sami",
+              "url": "mailto:sami@startuprefugees.com"
+            },
+            {
+              "label": "Email Maryam",
+              "url": "mailto:maryam@startuprefugees.com"
+            }
+          ]
+        },
+        {
+          "text": "Prefer self-serve?",
+          "buttons": [
+            {
+              "label": "Startup Refugees (services)",
+              "url": "https://startuprefugees.com/"
+            },
+            {
+              "label": "Back to menu",
+              "goto": "home"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "home": {
+    "title": "How can I help?",
+    "text": "Choose a topic:",
+    "buttons": [
+      {
+        "label": "Find a job",
+        "goto": "jobs"
+      },
+      {
+        "label": "Right to work",
+        "goto": "right_to_work"
+      },
+      {
+        "label": "CV & applications",
+        "goto": "cv"
+      },
+      {
+        "label": "Talk to a coach",
+        "goto": "coach"
+      }
+    ]
+  },
+  "end": {
+    "text": "Glad I could help! If you need more support, visit startuprefugees.com.",
+    "buttons": [
+      {
+        "label": "Back to menu",
+        "goto": "home"
+      }
+    ]
+  }
+}
