@@ -1,0 +1,362 @@
+{
+  "conversation": [
+    {
+      "id": "q1",
+      "question": "Are you an asylum seeker?",
+      "options": {
+        "Yes": {
+          "prompts": [
+            "Do you have a residence permit or asylum decision yet?",
+            "Would you like to know your work rights in Finland?",
+            "Do you want to register in the Startup Refugees job network?"
+          ],
+          "next_question": "q5"
+        },
+        "No": {
+          "prompts": [
+            "Do you already have a residence permit for work or studies?",
+            "Would you like to know how to apply for jobs in Finland?",
+            "Would you like to join our job pool or get help with your CV?"
+          ],
+          "next_question": "q2"
+        },
+        "I'm under temporary protection": {
+          "prompts": [
+            "Your temporary protection gives you the right to work in Finland.",
+            "Would you like to know what kind of jobs you can apply for?",
+            "Would you like to join the Startup Refugees employment program?"
+          ],
+          "next_question": "q2"
+        }
+      }
+    },
+    {
+      "id": "q2",
+      "question": "Do you have the right to work in Finland?",
+      "options": {
+        "Yes": {
+          "prompts": [
+            "Great! Would you like help finding a job in Finland?",
+            "Do you already have a Finnish-style CV or need help creating one?",
+            "Would you like to register in the Startup Refugees job network to get job offers?"
+          ],
+          "next_question": "q3"
+        },
+        "No": {
+          "prompts": [
+            "You might need to check your residence permit type on migri.fi. Would you like me to show you how?",
+            "Are you waiting for a decision from Migri or applying for temporary protection?",
+            "Would you like to talk to a Startup Refugees career coach about your work rights?"
+          ],
+          "next_question": "q5"
+        },
+        "I don't know": {
+          "prompts": [
+            "You can check your work rights on your residence permit card. Would you like to learn how?",
+            "Would you like me to explain which permits allow work in Finland?",
+            "Do you want to speak with a career coach who can check your situation?"
+          ],
+          "next_question": "q5"
+        }
+      }
+    },
+    {
+      "id": "q3",
+      "question": "Do you need a job?",
+      "options": {
+        "Yes": {
+          "prompts": [
+            "What kind of job are you looking for?",
+            "Do you already have a Finnish-style CV or need help creating one?",
+            "Would you like to register in the Startup Refugees job pool to get matched with employers"
+          ],
+          "next_question": "q9"
+        },
+        "No": {
+          "prompts": [
+            "That’s okay! Would you like to join a training or course to improve your skills?",
+            "Are you interested in starting your own business in Finland?",
+            "Would you like information about volunteering or community activities instead?"
+          ],
+          "next_question": "q4"
+        },
+        "Not sure": {
+          "prompts": [
+            "Would you like to learn what kind of jobs are in demand in Finland?",
+            "Would you like to take a skills test or career guidance session?",
+            "Would you like to talk to a career coach to explore options?"
+          ],
+          "next_question": "q4"
+        }
+      }
+    },
+    {
+      "id": "q4",
+      "question": "What kind of skills do you have?",
+      "options": {
+        "I have professional skills": {
+          "prompts": [
+            "Would you like to find jobs that match your skills?",
+            "Do you need help creating a Finnish-style CV that highlights your experience?",
+            "Would you like to join a training to improve or certify your skills?"
+          ],
+          "next_question": "q9"
+        },
+        "I don't have many skills / not sure": {
+          "prompts": [
+            "That’s okay! Would you like to join free courses or training to learn new skills?",
+            "Would you like help identifying what kind of jobs fit your background?",
+            "Would you like to talk to a career coach to plan your next steps?"
+          ],
+          "next_question": "q11"
+        },
+        "I have language or communication skills": {
+          "prompts": [
+            "Would you like to find jobs that use your language abilities?",
+            "Would you like to improve your Finnish or English for better job options?",
+            "Would you like to work in a multicultural or customer service field?"
+          ],
+          "next_question": "q7"
+        }
+      }
+    },
+    {
+      "id": "q5",
+      "question": "Do you have a resident permit?",
+      "options": {
+        "Yes": {
+          "prompts": [
+            "Great! Is it a work-based, study-based, or refugee/asylum permit?",
+            "Would you like to know what kind of jobs you can apply for with your permit type?",
+            "Do you want to register with Startup Refugees to start your job search?"
+          ],
+          "next_question": "q2"
+        },
+        "No": {
+          "prompts": [
+            "Are you currently applying for asylum or temporary protection?",
+            "Would you like to know if you’re allowed to work while waiting for a decision?",
+            "Do you want information about organizations that help with legal or permit issues?"
+          ],
+          "next_question": "q2"
+        },
+        "I'm waiting for a decision": {
+          "prompts": [
+            "Do you want to know what kind of work you can do while waiting for your decision?",
+            "Would you like updates about your work rights or permit status?",
+            "Do you want help preparing for job search once your decision is made?"
+          ],
+          "next_question": "q2"
+        }
+      }
+    },
+    {
+      "id": "q6",
+      "question": "Which city do you live in?",
+      "options": {
+        "User provides a city": {
+          "prompts": [
+            "Would you like to see job openings in your city?",
+            "Do you want information about local Startup Refugees offices or services nearby?",
+            "Would you like to know about training programs or courses in your city?"
+          ],
+          "next_question": "q10"
+        },
+        "I’m not sure / Anywhere is fine": {
+          "prompts": [
+            "Would you like to explore jobs that allow remote work?",
+            "Do you want to see opportunities in multiple cities?",
+            "Would you like advice on which cities have more jobs in your field?"
+          ],
+          "next_question": "q10"
+        }
+      }
+    },
+    {
+      "id": "q7",
+      "question": "What languages do you speak?",
+      "options": {
+        "User lists one or more languages": {
+          "prompts": [
+            "Would you like to see job ads that match your language skills?",
+            "Do you want to improve your Finnish or English for better job opportunities?",
+            "Would you like to speak with a career coach who knows your language?"
+          ],
+          "next_question": "q8"
+        },
+        "I only speak my mother language / limited languages": {
+          "prompts": [
+            "Would you like to get help translating your CV and cover letter into English or Finnish?",
+            "Would you like to join Finnish or English language courses?",
+            "Do you want to connect with a mentor who speaks your language?"
+          ],
+          "next_question": "q8"
+        }
+      }
+    },
+    {
+      "id": "q8",
+      "question": "What is your mother language?",
+      "options": {
+        "User specifies a mother language": {
+          "prompts": [
+            "Would you like me to switch the chatbot conversation to your mother language (if available)?",
+            "Would you like to connect with a career coach who speaks your mother language?",
+            "Would you like help translating your CV or cover letter into English or Finnish?"
+          ],
+          "next_question": "q7"
+        },
+        "I have multiple mother languages / not sure": {
+          "prompts": [
+            "Would you like to select the language you feel most comfortable using for job applications?",
+            "Would you like guidance on which language is most useful for finding jobs in Finland?",
+            "Would you like help creating a CV in English or Finnish?"
+          ],
+          "next_question": "q7"
+        }
+      }
+    },
+    {
+      "id": "q9",
+      "question": "In which field do you like to work?",
+      "options": {
+        "User specifies a field": {
+          "prompts": [
+            "Would you like to see available jobs in that field?",
+            "Do you need training or certificates to work in that field?",
+            "Would you like to speak with a mentor or career coach specialized in that field?"
+          ],
+          "next_question": "q6"
+        },
+        "I’m open / any field": {
+          "prompts": [
+            "Would you like to explore popular fields with high demand in Finland?",
+            "Would you like guidance on which fields match your skills and experience?",
+            "Would you like to receive job alerts for multiple fields?"
+          ],
+          "next_question": "q6"
+        }
+      }
+    },
+    {
+      "id": "q10",
+      "question": "Do you want a CV?",
+      "options": {
+        "Yes": {
+          "prompts": [
+            "Do you want to create a new CV or update an existing one?",
+            "Would you like to see examples of Finnish-style CVs?",
+            "Would you like a career coach to review your CV?"
+          ],
+          "next_question": "q11"
+        },
+        "No": {
+          "prompts": [
+            "Okay! Would you like to receive tips on improving your job applications anyway?",
+            "Would you like to know how to present your experience effectively without a CV?",
+            "Do you want to move on to searching for jobs or contacting a career coach?"
+          ],
+          "next_question": "q11"
+        },
+        "Not sure / I need help": {
+          "prompts": [
+            "Would you like to see step-by-step instructions to create a CV?",
+            "Would you like to get a template you can fill in easily?",
+            "Would you like to speak to a career coach for guidance?"
+          ],
+          "next_question": "q11"
+        }
+      }
+    },
+    {
+      "id": "q11",
+      "question": "Do you want our help to search/apply for a job?",
+      "options": {
+        "Yes": {
+          "prompts": [
+            "Would you like to register in the Startup Refugees job pool?",
+            "Do you want help with online job applications?",
+            "Would you like a one-on-one meeting with a career coach to guide you through applications?"
+          ],
+          "next_question": "q12"
+        },
+        "No": {
+          "prompts": [
+            "Okay! Would you like tips on how to search and apply for jobs on your own?",
+            "Do you want to see job listings that don’t require additional help?",
+            "Would you like information about training or networking opportunities instead?"
+          ],
+          "next_question": "q12"
+        },
+        "Not sure / Maybe": {
+          "prompts": [
+            "Would you like to try a quick session with a career coach first?",
+            "Do you want to see how the job application process works with Startup Refugees?",
+            "Would you like to start by updating or creating your CV before applying?"
+          ],
+          "next_question": "q12"
+        }
+      }
+    },
+    {
+      "id": "q12",
+      "question": "Do I need the Finnish language to work in Finland?",
+      "options": {
+        "Yes / Most jobs require Finnish": {
+          "prompts": [
+            "Would you like to see examples of jobs that don’t require Finnish?",
+            "Would you like to join free Finnish language courses near you?",
+            "Do you want tips on improving your English for job opportunities?"
+          ],
+          "next_question": "q13"
+        },
+        "No / Some jobs don’t require Finnish": {
+          "prompts": [
+            "Would you like a list of jobs that accept English or other languages?",
+            "Do you want to know which sectors are more open to non-Finnish speakers?",
+            "Would you like career guidance to help you apply for these jobs?"
+          ],
+          "next_question": "q13"
+        },
+        "I’m not sure": {
+          "prompts": [
+            "Would you like me to explain which jobs need Finnish and which don’t?",
+            "Do you want to check which language skills are required in your field?",
+            "Would you like help planning language courses for better opportunities?"
+          ],
+          "next_question": "q13"
+        }
+      }
+    },
+    {
+      "id": "q13",
+      "question": "Can you check my CV/cover letter?",
+      "options": {
+        "Yes": {
+          "prompts": [
+            "Please upload your CV or cover letter for review.",
+            "Would you like feedback by email or during a meeting with a career coach?",
+            "Would you like to see an example of a Finnish-style CV or cover letter?"
+          ],
+          "next_question": null
+        },
+        "No": {
+          "prompts": [
+            "Okay! Would you like tips on how to improve your CV or cover letter on your own?",
+            "Do you want to move on to job search or contact a career coach?",
+            "Would you like examples of good CVs and cover letters for your field?"
+          ],
+          "next_question": null
+        },
+        "Not sure / Maybe": {
+          "prompts": [
+            "Would you like guidance on whether your CV or cover letter needs improvement?",
+            "Do you want to start by comparing your CV with a Finnish-style example?",
+            "Would you like to schedule a session with a career coach for a review?"
+          ],
+          "next_question": null
+        }
+      }
+    }
+  ]
+}
